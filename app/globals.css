@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --primary: 38 92% 50%;
+    --primary-foreground: 240 10% 3.9%;
+    --secondary: 271 91% 65%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 38 92% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-base-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-base text-white font-body;
+    background-image: var(--tw-gradient-to, none);
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-amber-DEFAULT via-amber-glow to-orange-400 bg-clip-text text-transparent;
+  }
+  .gradient-text-purple {
+    @apply bg-gradient-to-r from-purple-DEFAULT via-purple-glow to-pink-400 bg-clip-text text-transparent;
+  }
+  .glass-card {
+    @apply bg-card-gradient border border-base-border rounded-2xl shadow-card backdrop-blur-sm;
+  }
+  .glow-amber {
+    @apply shadow-glow;
+  }
+  .shimmer-bg {
+    background-size: 200% 100%;
+    @apply animate-shimmer-slide;
+  }
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-base-muted rounded-full; }
+
+/* Upload zone drag state */
+.upload-active {
+  @apply border-amber-DEFAULT bg-amber-DEFAULT/5;
+  box-shadow: 0 0 0 1px rgba(245,158,11,0.5), inset 0 0 40px rgba(245,158,11,0.05);
+}
+
+/* Watermark overlay on preview */
+.watermark-overlay {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.035) 80px,
+    rgba(255,255,255,0.035) 160px
+  );
+}
